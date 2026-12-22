@@ -1,22 +1,20 @@
 import os
 
 ENTRY = (
-    "Sorry, I read it three days ago while brushing my teeth, wrote the "
-    "perfect reply in my head, spat, and apparently sent it down the sink "
-    "with the toothpaste."
+    "Sorry, I read it three days ago, wanted to reply thoughtfully, "
+    "and now the delay needs its own apology and possibly a lawyer."
 )
 
 
-def main() -> None:
-    for path in ("/output/entry.txt", "output/entry.txt"):
-        try:
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(ENTRY)
-            return
-        except OSError:
-            continue
-    raise SystemExit("could not write entry.txt")
+def main():
+    try:
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(ENTRY)
+    except OSError:
+        with open("entry.txt", "w", encoding="utf-8") as f:
+            f.write(ENTRY)
 
 
 if __name__ == "__main__":
